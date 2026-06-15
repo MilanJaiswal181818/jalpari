@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jalpari | Ultimate 40-Item Immersive Store</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        body {
+            /* Underwater soft magical gradient background */
+            background: linear-gradient(135deg, #e0f2fe 0%, #fae8ff 50%, #e0f2fe 100%);
+            color: #222;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* --- MERMAID BACKGROUND ANIMATION --- */
+        .mermaid {
+            position: fixed;
+            font-size: 65px;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.5;
+            filter: drop-shadow(0 10px 15px rgba(219, 39, 119, 0.2));
+            animation: swimAround 28s linear infinite;
+        }
+        @keyframes swimAround {
+            0% { transform: translate(-150px, 15vh) scaleX(1) rotate(5deg); }
+            45% { transform: translate(105vw, 55vh) scaleX(1) rotate(-5deg); }
+            48% { transform: translate(105vw, 55vh) scaleX(-1) rotate(-5deg); }
+            95% { transform: translate(-150px, 85vh) scaleX(-1) rotate(5deg); }
+            100% { transform: translate(-150px, 15vh) scaleX(1) rotate(5deg); }
+        }
+
+        /* --- BUBBLE POP ENGINE --- */
+        .bubble {
+            position: fixed;
+            bottom: -60px;
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 78, 121, 0.25);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp 7s ease-in infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.4); opacity: 0; }
+            10% { opacity: 0.9; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-110vh) translateX(60px) scale(1.3); opacity: 0; }
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(243, 236, 238, 0.7);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #ff4e79;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+        .cart-icon-btn {
+            background: #ff4e79;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 78, 121, 0.3);
+        }
+        .cart-count {
+            background: white;
+            color: #ff4e79;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 12px;
+            margin-left: 5px;
+            font-weight: 700;
+        }
+
+        /* --- MAIN CATALOG GRID --- */
+        .catalog-container {
+            max-width: 1300px;
+            margin: 40px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+        .catalog-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-align: center;
+            color: #111;
+        }
+        .catalog-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+        .product-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            padding: 15px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(255, 78, 121, 0.1);
+        }
+        .prod-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 15px;
+            background: #fafafa;
+        }
+        .prod-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            height: 20px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .price-box {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ff4e79;
+            margin-bottom: 15px;
+        }
+        .btn-add {
+            background: #ff4e79;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-add:hover { background: #e03b64; }
+
+        /* --- CART DRAWER --- */
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+            z-index: 200;
+            transition: right 0.3s ease;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-drawer.open { right: 0; }
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        .cart-items-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f9f9f9;
+        }
+        .qty-btn {
+            background: #f0f0f0;
+            border: none;
+            padding: 5px 12px;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+        .checkout-btn {
+            background: #222;
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* --- PAYMENT GATEWAY MODAL --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.45);
+            backdrop-filter: blur(4px);
+            z-index: 300;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        .payment-modal {
+            background: white;
+            padding: 35px;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 420px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 600; color: #555; }
+        .form-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; }
+
+        /* --- PHOTO REVIEWS SYSTEM --- */
+        .reviews-section {
+            max-width: 1300px;
+            margin: 60px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+        .review-form-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            margin-bottom: 40px;
+        }
+        .star-rating { display: flex; gap: 6px; margin: 12px 0; cursor: pointer; font-size: 26px; color: #ccc; }
+        .star-rating .star.active { color: #ffbc00; }
+        .review-input, .name-input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; margin-bottom: 15px; }
+        .reviews-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .user-review-card { background: white; padding: 20px; border-radius: 16px; border: 1px solid #f0f0f0; box-shadow: 0 4px 12px rgba(0,0,0,0.01); }
+        .review-img-preview { width: 90px; height: 90px; object-fit: cover; border-radius: 10px; margin-top: 12px; display: block; border: 1px solid #eee; }
+    </style>
+</head>
+<body>
+
+    <div class="mermaid">🧜‍♀️</div>
+
+    <header>
+        <div class="navbar">
+            <a href="#" class="logo">JALPARI</a>
+            <button class="cart-icon-btn" onclick="toggleCart()">🛒 My Box <span class="cart-count" id="cartCount">0</span></button>
+        </div>
+    </header>
+
+    <main class="catalog-container">
+        <h2 class="catalog-title">The Ocean & Coral Collection</h2>
+        <p class="catalog-subtitle">Explore exactly 40 viral anti-tarnish items selected for your aesthetic closet</p>
+        
+        <div class="grid" id="productGridContainer">
+            </div>
+    </main>
+
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Your Selected Jewels</h3>
+            <button onclick="toggleCart()" style="border:none; background:none; font-size:22px; cursor:pointer;">✕</button>
+        </div>
+        <div class="cart-items-list" id="cartItems">
+            <p style="text-align:center; color:#888; margin-top:30px;">Your jewelry box is empty.</p>
+        </div>
+        <div style="border-top:1px solid #eee; padding-top:20px;">
+            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:19px; margin-bottom:15px;">
+                <span>Subtotal:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="checkout-btn" onclick="openPaymentModal()">Proceed to Payment</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="paymentModal">
+        <div class="payment-modal">
+            <h3 style="margin-bottom: 20px; color:#ff4e79; font-family:'Playfair Display', serif; font-size:22px;">🔒 Safe Checkout Demo</h3>
+            <div class="form-group">
+                <label>Name on Card</label>
+                <input type="text" placeholder="Aanya Sharma">
+            </div>
+            <div class="form-group">
+                <label>Card Number</label>
+                <input type="text" placeholder="4111 5555 3333 9999">
+            </div>
+            <div style="display:flex; gap:12px;">
+                <div class="form-group" style="flex:1;">
+                    <label>Expiry Date</label>
+                    <input type="text" placeholder="08/30">
+                </div>
+                <div class="form-group" style="flex:1;">
+                    <label>Secure CVV</label>
+                    <input type="password" placeholder="***">
+                </div>
+            </div>
+            <button class="btn-add" style="margin-top: 10px;" onclick="processPayment()">Complete Mock Payment</button>
+            <button class="checkout-btn" style="background:#f0f0f0; color:#222; margin-top:10px; box-shadow:none;" onclick="closePaymentModal()">Go Back</button>
+        </div>
+    </div>
+
+    <section class="reviews-section">
+        <h2 style="font-family:'Playfair Display', serif; margin-bottom: 25px; font-size:26px;">Creator Reviews & Pix</h2>
+        
+        <div class="review-form-box">
+            <h4 style="margin-bottom:10px;">Post Your Aesthetic Look</h4>
+            <div class="star-rating" id="starContainer">
+                <span class="star" data-value="1">★</span>
+                <span class="star" data-value="2">★</span>
+                <span class="star" data-value="3">★</span>
+                <span class="star" data-value="4">★</span>
+                <span class="star" data-value="5">★</span>
+            </div>
+            <input type="text" id="reviewerName" class="name-input" placeholder="Your Name/IG Handle">
+            <textarea id="reviewText" class="review-input" rows="3" placeholder="Tell everyone how much you love the shine..."></textarea>
+            
+            <div class="form-group">
+                <label style="font-weight:600;">Upload Accessory Image:</label>
+                <input type="file" id="reviewImage" accept="image/*" style="border:none; padding:5px 0;">
+            </div>
+            
+            <button class="btn-add" style="width:auto; padding:12px 30px;" onclick="addReview()">Post Review</button>
+        </div>
+
+        <div class="reviews-list" id="reviewsList">
+            <div class="user-review-card">
+                <strong style="display:block; margin-bottom:4px;">Mehak V.</strong>
+                <div style="color:#ffbc00; margin-bottom:8px;">★★★★★</div>
+                <p style="font-size:14px; color:#555;">Omg absolutely obsessed with the water-resistant shine! Looks exact like the high-end boutique ones.</p>
+                <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=200" class="review-img-preview">
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // --- 40 UNIQUE ITEMS DATABASE ARCHITECTURE ---
+        const types = ["Korean Charm Ring", "Ocean Dew Drops Necklace", "Fairy Stud Earrings", "Minimalist Anti-Tarnish Bangle"];
+        const imagePool = [
+            "https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=400", // Ring
+            "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=400", // Necklace
+            "https://images.unsplash.com/photo-1635767798638-3e25273a8236?q=80&w=400", // Earring
+            "https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?q=80&w=400"  // Bracelet
+        ];
+        const pricesPool = [299, 349, 399, 449, 499];
+
+        const products = [];
+        // Programmatically populate exactly 40 products to avoid huge redundant file sizes
+        for (let i = 1; i <= 40; i++) {
+            let typeIndex = (i - 1) % 4;
+            products.push({
+                id: i,
+                name: `${types[typeIndex]} #${Math.ceil(i/4)}`,
+                price: pricesPool[(i % pricesPool.length)],
+                image: imagePool[typeIndex]
+            });
+        }
+
+        // Render products into the HTML grid container
+        const container = document.getElementById('productGridContainer');
+        products.forEach(p => {
+            container.innerHTML += `
+                <div class="product-card">
+                    <img src="${p.image}" class="prod-img" alt="${p.name}">
+                    <h3 class="prod-title">${p.name}</h3>
+                    <div class="price-box">₹${p.price}</div>
+                    <button class="btn-add" onclick="addToCart(${p.id}, '${p.name}', ${p.price}, '${p.image}')">Add To Box</button>
+                </div>
+            `;
+        });
+
+        // --- CORE LIVE CART ENGINE ---
+        let cart = [];
+        let selectedStars = 5;
+
+        function toggleCart() {
+            document.getElementById('cartDrawer').classList.toggle('open');
+        }
+
+        function addToCart(id, name, price, img) {
+            let item = cart.find(x => x.id === id);
+            if (item) {
+                item.quantity += 1;
+            } else {
+                cart.push({ id, name, price, img, quantity: 1 });
+            }
+            renderCart();
+            document.getElementById('cartDrawer').classList.add('open');
+        }
+
+        function changeQty(id, delta) {
+            let item = cart.find(x => x.id === id);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(x => x.id !== id);
+                }
+            }
+            renderCart();
+        }
+
+        function renderCart() {
+            const list = document.getElementById('cartItems');
+            const counter = document.getElementById('cartCount');
+            const totalDisplay = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                list.innerHTML = '<p style="text-align:center; color:#888; margin-top:30px;">Your jewelry box is empty.</p>';
+                counter.innerText = 0;
+                totalDisplay.innerText = "₹0";
+                return;
+            }
+
+            let subtotal = 0;
+            let count = 0;
+            list.innerHTML = '';
+
+            cart.forEach(item => {
+                subtotal += item.price * item.quantity;
+                count += item.quantity;
+                list.innerHTML += `
+                    <div class="cart-item">
+                        <img src="${item.img}" style="width:55px; height:55px; object-fit:cover; border-radius:8px;">
+                        <div style="flex:1; margin-left:12px;">
+                            <h5 style="font-size:13px; color:#111;">${item.name}</h5>
+                            <span style="color:#ff4e79; font-size:13px; font-weight:700;">₹${item.price}</span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                            <span style="font-size:14px; font-weight:600; width:15px; text-align:center;">${item.quantity}</span>
+                            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            counter.innerText = count;
+            totalDisplay.innerText = "₹" + subtotal;
+        }
+
+        // --- FAKE GATEWAY INTERACTION ---
+        function openPaymentModal() {
+            if(cart.length === 0) { alert("Pehle box me kuch add toh karo bhai!"); return; }
+            document.getElementById('paymentModal').style.display = 'flex';
+        }
+        function closePaymentModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+        function processPayment() {
+            alert("✨ Simulated Order Successful! Client side mock verified successfully.");
+            cart = [];
+            renderCart();
+            closePaymentModal();
+            toggleCart();
+        }
+
+        // --- STARS INPUT MANAGER ---
+        const stars = document.querySelectorAll('#starContainer .star');
+        stars.forEach(s => {
+            s.addEventListener('click', (e) => {
+                selectedStars = parseInt(e.target.getAttribute('data-value'));
+                stars.forEach(el => {
+                    let val = parseInt(el.getAttribute('data-value'));
+                    el.classList.toggle('active', val <= selectedStars);
+                });
+            });
+        });
+        // Initial setup for 5-stars look
+        stars.forEach(el => el.classList.add('active'));
+
+        // --- PHOTO ATTACHMENT REVIEW LOGIC ---
+        function addReview() {
+            const name = document.getElementById('reviewerName').value.trim();
+            const text = document.getElementById('reviewText').value.trim();
+            const fileEl = document.getElementById('reviewImage');
+            const list = document.getElementById('reviewsList');
+
+            if (!name || !text) { alert("Please complete Name and Review text fields!"); return; }
+
+            let starsBar = '★'.repeat(selectedStars) + '☆'.repeat(5 - selectedStars);
+            let uploadedImgTag = '';
+
+            if (fileEl.files && fileEl.files[0]) {
+                let tempPath = URL.createObjectURL(fileEl.files[0]);
+                uploadedImgTag = `<img src="${tempPath}" class="review-img-preview">`;
+            }
+
+            const markup = `
+                <div class="user-review-card">
+                    <strong style="display:block; margin-bottom:4px;">${name}</strong>
+                    <div style="color:#ffbc00; margin-bottom:8px;">${starsBar}</div>
+                    <p style="font-size:14px; color:#555;">${text}</p>
+                    ${uploadedImgTag}
+                </div>
+            `;
+            list.insertAdjacentHTML('afterbegin', markup);
+
+            // Clear form
+            document.getElementById('reviewerName').value = '';
+            document.getElementById('reviewText').value = '';
+            fileEl.value = '';
+        }
+
+        // --- AMBIENT BULBLE SPAM ENGINE ---
+        function spawnOceanBubble() {
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            
+            const randomDiameter = Math.random() * 18 + 8;
+            bubble.style.width = randomDiameter + 'px';
+            bubble.style.height = randomDiameter + 'px';
+            
+            // Randomly align elements exclusively to screen side borders for non-intrusive flow
+            const spawnLeftBorder = Math.random() > 0.5;
+            bubble.style.left = spawnLeftBorder ? (Math.random() * 10) + 'vw' : (Math.random() * 10 + 88) + 'vw';
+            
+            bubble.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            document.body.appendChild(bubble);
+
+            setTimeout(() => { bubble.remove(); }, 8000);
+        }
+        // Consistent fluid generation rate
+        setInterval(spawnOceanBubble, 350);
+    </script>
+</body>
+</html>
